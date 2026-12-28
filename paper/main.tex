@@ -1,0 +1,350 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17495B}
+\usepackage[bookmarks=false,colorlinks=true,allcolors=ink,pdfauthor={Kangsu Kim},pdftitle={Convex Ternary Decics Are Sums of Squares}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Kangsu Kim}
+\fancyhead[R]{\small\color{ink}Convex ternary decics}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sos}{\Sigma}
+\newcommand{\parthead}[1]{\section*{\color{ink}#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\centering\color{ink}\small K$\Lambda$RMA Research \quad / \quad December 28, 2026 \quad / \quad Version 1.0.0\par}
+\vspace{1.5em}
+{\centering\LARGE\bfseries Convex Ternary Decics Are Sums of Squares\par}
+\vspace{1em}
+{\centering Kangsu Kim\par\small ORCID 0009-0003-3133-8151 \quad
+\texttt{KARMA082@proton.me}\par}
+\begin{abstract}
+We prove that every convex ternary decic over the reals is a sum of
+squares of real quintic forms. Mao and Wang write in
+\href{https://arxiv.org/pdf/2612.18636\#page=12}{Remark 6.2 of arXiv:2612.18636}
+that ``determining the smallest pair $(n,2d)$ for which
+$C_{n,2d}\not\subseteq\Sigma_{n,2d}$ remains open.''
+Here $C_{n,2d}$ and $\Sigma_{n,2d}$ are the convex forms and the sums of squares
+in $n$ variables of degree $2d$. They call $(3,8)$, $(4,6)$ and $(5,4)$
+``the next unexplored low-dimensional cases''.
+Following the companion results on these cases [5, 6], we settle the
+next open case for ternary forms, $(3,10)$. A signed normal coordinate
+allows one odd rotation index to join six even indices in a positive
+map on plane sections of the Hessian. Averaging gives a quantitative
+radial correction in balanced coordinates. The proof is formalized in
+Lean 4. At degree twelve two exact dual certificates show that averaging over
+a single plane, with all rotation indices available, falls short of what
+this argument needs.
+\end{abstract}
+\parthead{1 \quad The result and its normalization}
+Write $R(x)=x\cdot x$, let $m(f)$ denote the mean on the unit sphere
+with probability measure, and let $\sos_{3,2d}$ denote finite sums of
+squares of real forms of degree $d$ in three variables. Define
+\[
+ B=66705449726707663970,\qquad G=76787268176482325.
+\]
+Call a decic balanced if the matrix with entries
+$\E[x_i\partial_j f(x)]$ is scalar. Euler's identity makes that scalar
+$10m(f)/3$.
+\begin{theorem}
+If a real ternary decic $f$ is convex on $\R^3$, then $f\in\sos_{3,10}$.
+If it is also balanced, then
+\[
+                    B f-G\,m(f) R^5\in\sos_{3,10}.
+\]
+In particular the relative correction $G/B$ exceeds $115/100000$.
+\end{theorem}
+Hilbert [4] proved that every nonnegative ternary form of degree at most four is a sum of squares and that this fails from degree six on. Blekherman [2] proved that convex forms in sufficiently many variables need not be sums of squares, and Saunderson [8] gave an explicit quartic in 272 variables. For ternary sextics, Zhu, Wei, Zou and Nie [9] and, separately, Mao and Wang [7] proved that convexity suffices. Ahmadi and Parrilo [1, Theorem~5.2] showed that some convex ternary decics have a Hessian that is not a sum of squares, so Theorem 1 reaches forms that the Hessian test cannot certify.
+
+The companion
+works [5, 6] treat ternary octics, quinary quartics and quaternary
+sextics. We adapt the balancing and binary factorization arguments of
+[6]. The new data are a degree-five transfer, seven positive
+blocks and a rule for averaging over plane normals. Convexity supplies
+pointwise positivity of the Hessian. Only its plane restrictions need to
+admit the factorization used below.
+
+\parthead{2 \quad Reduction to balanced forms}
+Evenness and convexity give $f(x)\ge f(0)=0$. If $f(z)=0$, convexity
+at the points $x/(1-t)$ and $z/t$ gives
+\[
+ f(x+z)\le (1-t)^{-9}f(x),\qquad 0<t<1.
+\]
+Let $t$ decrease to zero and apply the reverse inequality using $-z$.
+Thus $f$ is translation invariant along its zeros, which form a linear
+space $Z$. Choose complementary projections $A$ onto $Z$ and $I-A$
+onto a complement. The form $q(x)=f(x)+R(Ax)^5$ is convex and positive
+away from zero. Since $q((I-A)x)=f(x)$, pullback reduces even the zero
+form to the positive definite case.
+
+For such a form minimize $m(q\circ S)$ over determinant-one real
+matrices. If $q\ge cR^5$ with $c>0$, this objective dominates
+$c\|S\|_{\rm op}^{10}/11$ by projecting onto a top singular direction.
+The minimum exists by compactness of sublevel sets. At a minimizer
+write $p=q\circ S$. Varying on the right by $\exp(tH)$ for every
+trace-free $H$ shows that $\E[x_i\partial_j p(x)]$ is scalar. Consequently
+the corrected assertion for $p$ gives an SOS for $p$ by adding back
+$Gm(p)R^5$ and dividing by $B$. Undo the two linear substitutions.
+
+\paragraph{The finite mean.}
+The formal proof uses signed permutations modulo overall sign of
+the following five vectors. Each weight applies to every representative.
+\[
+\begin{array}{lrrrrr}
+\toprule
+ & (1,0,0)&(1,1,0)&(1,1,1)&(2,1,0)&(2,1,1)\\
+\midrule
+\text{count}&3&6&4&12&12\\
+\text{weight}&9576&182&18&2&1\\
+\bottomrule
+\end{array}
+\]
+For the tenth power of a linear form $u\cdot x$ the weighted sum is
+$22680 R(u)^5$ by expansion. The sphere mean is $R(u)^5/11$.
+Such powers span all decics by polarization, so division by $249480$
+converts the weighted sum to the mean. This applies also to
+$x_i\partial_j p$. In particular the finite definition of balance agrees
+with the one in Theorem 1.
+
+\paragraph{What remains.}
+We construct a linear operator taking convex forms to sums of squares.
+Its average has just three terms on a pure power. Balance combines
+the last two into the negative radial correction.
+
+\parthead{3 \quad A positive operator from one plane}
+For degree $2d$ put $H_f=D^2 f/(2d(2d-1))$. Restrict the point of
+evaluation to the first coordinate plane, allowing all three directions
+$v$. The nonnegative form $v^\top H_f v$ is a sum of squares of forms
+of bidegree $(d-1,1)$ in the plane variables and $v$.
+
+This is a case of the biform theorem. See Choi, Lam and Reznick
+[3, Section~7] and Ahmadi and Parrilo [1, Theorem~5.3].
+We give the proof that is formalized in Lean.
+
+Set one plane coordinate to one.
+A functional nonnegative on squares induces a positive semidefinite
+block Hankel form on vector polynomials of degree at most $d-1$.
+Add a small positive multiple of evaluations at $d$ distinct points
+summed over coordinate directions, making the form definite.
+Multiplication by the parameter on degrees at most $d-2$ is symmetric.
+In an orthogonal splitting, complete the missing blocks by transpose
+and a zero diagonal block to obtain a self-adjoint operator.
+Its first $d$ powers starting at exponent zero recover all monomials
+from constant vectors. Pairing them recovers every moment. Spectral
+decomposition therefore gives a positive combination of evaluations
+on directions. Pass to the limit in the functional. The square cone is
+closed since the same evaluations bound the trace of any positive Gram
+matrix up to a fixed factor. Separation and homogenization prove the claim.
+
+On the unit circle the factorization reads
+$\|\sum_{a=0}^{d-1}e^{\mathrm i(2a-d+1)\theta}A_av\|^2$.
+Put $z=x_1+\mathrm i x_2$, $y=x_3$, $E_0=(e_1-\mathrm i e_2)/2$,
+$E_1=\overline E_0$, $E_2=e_3$ and $\omega=(1,-1,0)$.
+For $T=(a,i,b,c,e)$ with $b+c+e=d$ set
+\[
+ V_T=z^b\bar z^c y^e A_a E_i,\qquad
+ \ell=b-c-2a+d-1-\omega_i.
+\]
+The involution $\tau$ sends $a$ to $d-1-a$, exchanges $b,c$ and
+interchanges directions $0,1$. It reverses $\ell$. Using positive
+semidefinite real matrices $P_\ell$ on rows of equal index, define
+\[
+ T_Pf=\tfrac12\sum_{\ell,T,S}(P_\ell)_{TS}
+ \big(\ip{V_T}{V_S}+\ip{V_{\tau T}}{V_{\tau S}}\big).
+\]
+The inner product conjugates its first argument. Real and imaginary
+parts give real squares. The fixed normal $E_2$ allows both parities of
+$\ell$ since $y$ is a signed scalar, including at $y=0$.
+
+For $S=(h,j,b',c',e')$ the key is $(a,h,i,j,e+e')$. Accumulate each
+entry at its key and its reflected key. Require invariance under simultaneous
+shifts of $a,h$ within range, counting absent keys as zero. The monomial
+product depends only on $h-a,i,j,e+e'$. The contraction thus reads just
+the Fourier sums of the Hessian, independently of its factorization.
+This proves linearity on the span by the same Fourier formula.
+
+\parthead{4 \quad Seven blocks and the decic identity}
+Set $d=5$. Enumerate rows lexicographically by $(a,i,b)$ using
+$e=\ell-2b+2a+1+\omega_i$ and $c=5-b-e$. Keep nonnegative
+exponents and omit $e=5$ only at index one. The integer matrices in
+\texttt{sos1.json} have the following orders.
+\[
+\begin{array}{lrrrrrrr}
+\toprule
+\ell&0&1&2&4&6&8&10\\
+\text{order}&31&26&28&21&12&5&1\\
+\bottomrule
+\end{array}
+\]
+The 124 positive pivots and shift identities certify the construction.
+The shift test applies to the sum over all blocks. For a check of the
+average, take $f_u=(u\cdot x)^{10}$ and write
+$U=R(u), X=R(x), D=u\cdot x$. With $\alpha=u_1+\mathrm i u_2$
+and $\beta=u_3$, the row before multiplication by its output monomial is
+\[
+ A_aE_i=2^{-5}\binom4a\alpha^{4-a}\bar\alpha^a
+                 (\bar\alpha,\alpha,2\beta)_i.
+\]
+This follows by expanding $(u\cdot x)^4$ on the input circle. Average
+over orthogonal changes of coordinates acting simultaneously on input
+and output. With $s$ the unit normal, put $r=s\cdot u$, $t=s\cdot x$.
+The plane invariants are $U-r^2,X-t^2,D-rt$. Reflection removes the
+imaginary part. For every monomial in $r,t$ of total degree $2k$ use
+\[
+ \E_s\prod_{\nu=1}^{2k}(s\cdot v_\nu)
+ =\frac{\sum_{\text{pairings}}\prod_{\{i,j\}}(v_i\cdot v_j)}
+ {3\cdot5\cdots(2k+1)} .
+\]
+Polarizing the one-vector moment proves the formula. Substitution and
+collection give, for the averaged operator $\overline T_P$,
+\[
+\begin{aligned}
+1287\cdot1024\,\overline T_P f_u(x)
+ &=68306380520148647905280\,D^{10}\\
+ &\quad-3206339327306334912000\,(UX)^4D^2\\
+ &\quad+1061631579167622131200\,(UX)^5 .
+\end{aligned}
+\]
+To extend this calculation, observe that $U^5=11m(f_u)$ and
+$U^4D^2=(11/10)\E_w[(w\cdot x)\partial_x f_u(w)]$, with $\partial_x$
+the derivative in direction $x$. For a balanced input the latter
+functional is $11m(f)X/3$. Hence the displayed expression becomes
+$1024(B f-Gm(f)X^5)$. The average is SOS by finite positive cubature
+(see Section~6). This completes the proof of Theorem 1.
+
+\parthead{5 \quad One plane at degree twelve}
+Consider $d=6$ in the single-plane operator of Section~3, with the shift
+condition and every index $0,\ldots,12$. The orthogonal average acts
+by $\lambda_{2j}$ on $R^{6-j}$ times the harmonic forms of degree $2j$.
+Indeed, at a fixed unit point the invariant harmonic functionals under
+its stabilizer are spanned by evaluation. Via the sphere inner product
+this follows from the one-dimensional space of zonal harmonics. Their
+coefficients below are determined successively by the Laplacian.
+Set $b=\lambda_4$ and first require $\lambda_6=\cdots=\lambda_{12}=b$
+at even degrees, leaving $\lambda_2$ free.
+For a balanced form the harmonic part of degree two vanishes, so the
+average is $b f + (\lambda_0-b)\,m(f)R^6$. The last step in Section~4
+therefore needs $b\ge\lambda_0$.
+
+\paragraph{Dual test.}
+For unit $u,x$ let $Z_j(w)=\sum_{r=0}^j c_r w^{2r}$, where $c_j=1$ and
+\[
+ c_r=-\frac{2(2r+2)(2r+1)}{(j-r)(1+2j+2r)}c_{r+1}.
+\]
+For each column $F=(h-a,i,j',e+e')$, let $L_{j,F}$ be the sum over
+its keys of the pure-power row products from Section~4 (replace $5$ by
+$6$ and $4$ by $5$ in the row formula), integrated against
+$Z_j(2u\cdot x)$ on both spheres and divided by
+$\E_{u,x}[(u\cdot x)^{12} Z_j(2u\cdot x)]$. Orthogonality selects
+$\lambda_{2j}$ since the kernel is zonal harmonic of degree $2j$.
+For the real part, a reflected key has the same integrated value.
+
+Each certificate assigns a weight $W_k$ to every key, invariant under
+reflection and transpose. For scale $h_0>0$ it satisfies
+\[
+ \sum_{k\in F} W_k=h_0\left(sL_{0,F}-tL_{2,F}
+                  +\sum_{j=3}^6 v_j(L_{j,F}-L_{2,F})\right).
+\]
+The matrix of these weights on each block is positive definite.
+Pairing with any nonzero admissible family and using shift invariance
+gives $s\lambda_0-t\lambda_4+\sum v_j(\lambda_{2j}-\lambda_4)>0$.
+Also $\lambda_0>0$ since on the unit circle $H_{R^6}$ contains
+$I/11$, which admits a strictly positive Gram matrix by uniform
+distribution over the six frequencies. The remaining radial term is a
+square and the output monomials are independent.
+
+\paragraph{Consequences.}
+The two ratios $s/t$ are respectively
+$10^{32}/100064978599664480853040869009080$ and $49/50$.
+Thus $b/\lambda_0<49/50$, so a single plane does not suffice at degree twelve.
+Even without equality, for
+$\Delta=\max_{3\le j\le6}|\lambda_{2j}-\lambda_4|/\lambda_0$ the second
+certificate gives
+\[
+ \lambda_4/\lambda_0<49/50+(5308801563/10^{10})\Delta<1
+ \qquad(\Delta\le 1/27).
+\]
+The general SOS question for
+convex ternary forms of degree twelve remains open.
+
+\parthead{6 \quad Reproducing the proof}
+\paragraph{Formal scope.}
+The statement \texttt{convex\_decic3\_sos\_explicit} in
+\texttt{ConvexDecic310.lean} assumes only homogeneity and convexity on
+all of $\R^3$. Its witnesses are a natural number and an indexed family
+of homogeneous quintics. The theorem \texttt{corrected\_sos} adds balance.
+The 28 proof modules use Lean 4.35.0 with Mathlib v4.35.0. The degree
+twelve argument in Section~5 is separate from these formal statements.
+
+\paragraph{Finite averaging.}
+The formal proof works in real coordinates. A nine-point binary
+interpolation and a polynomial identity link the linear operator to
+the seven square decompositions. For normals $(ra,rb,z)$, both $(r,z)$
+and $(a,b)$ range over the 22 entries
+\[
+ \left(\frac{100-k^2}{100+k^2},\frac{\pm20k}{100+k^2}\right),
+ \qquad 0\le k\le10 .
+\]
+Two sets of positive rational weights are used, with repeated nodes
+retained. The sphere modules verify the moments
+$\E_s(s\cdot u)^{2j}=U^j/(2j+1)$ through $j=10$. Polarization supplies
+all required even mixed moments. The total normal degree in Section~4 is
+at most twenty, so this positive finite sum suffices.
+
+\paragraph{Independent arithmetic.}
+Run \texttt{python -I -B -X utf8 verify.py} at the archive root.
+The script uses integer elimination and rational moments. For each of
+\texttt{dual12.json} and \texttt{dual12b.json} it expands 435 representatives
+to 1542 keys, checks 397 column identities, and tests all blocks including
+their reflections. The nonnegative indices have orders
+$42,38,39,33,32,25,22,15,12,7,5,2,1$. The first file stores
+$s$ and $(t,v)$, the second uses $t=1$ and a common denominator for $v$.
+The option \texttt{-{}-force-fail} changes one entry per certificate in
+memory and must give exit status one.
+
+\paragraph{AI-Assistance Disclosure.}
+Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.
+
+\begingroup\small
+\section*{References}
+\begin{enumerate}
+\renewcommand{\labelenumi}{[\theenumi]}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\item A. A. Ahmadi and P. A. Parrilo.
+A complete characterization of the gap between convexity and
+SOS-convexity. \emph{SIAM J. Optim.} 23 (2013), 811--833.
+\item G. Blekherman. Convex forms that are not sums of squares.
+\href{https://arxiv.org/abs/0910.0656}{arXiv:0910.0656} (2009).
+\item M. D. Choi, T.-Y. Lam and B. Reznick.
+Real zeros of positive semidefinite forms. I.
+\emph{Math. Z.} 171 (1980), 1--26.
+\item D. Hilbert. \"Uber die Darstellung definiter Formen als
+Summe von Formenquadraten. \emph{Math. Ann.} 32 (1888), 342--350.
+\item K. Kim. Sums of squares for convex quinary quartics and ternary octics.
+\href{https://doi.org/10.5281/zenodo.25673474}{doi:10.5281/zenodo.25673474} (2026).
+\item K. Kim. Convex quaternary sextics are sums of squares.
+\href{https://doi.org/10.5281/zenodo.25703147}{doi:10.5281/zenodo.25703147} (2026).
+\item Y. Mao and J. Wang. Every convex ternary sextic is a sum
+of squares. \href{https://arxiv.org/abs/2612.18636}{arXiv:2612.18636}
+(2026), Remark 6.2.
+\item J. Saunderson. A convex form that is not a sum of squares.
+\emph{Math. Oper. Res.} 48 (2023), 569--582.
+\href{https://arxiv.org/abs/2105.08432}{arXiv:2105.08432}.
+\item W. Zhu, J. Wei, K. Zou and P. Nie.
+Convex Ternary Sextics and a Counterexample to Blekherman's Conjecture 7.3.
+\url{https://github.com/erenup/convex-ternary-sextics-sos} (2026).
+\end{enumerate}
+\endgroup
+\end{document}

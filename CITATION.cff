@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this software using the metadata below. The software and data use
+  the MIT License. The manuscript and documentation use CC BY 4.0.
+type: software
+title: "Convex Ternary Decics Are Sums of Squares"
+version: "1.0.0"
+date-released: "2026-12-28"
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: "KΛRMA Research"
+    email: "KARMA082@proton.me"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+abstract: >-
+  Every convex homogeneous polynomial of degree ten in three real variables is a finite sum of squares of real homogeneous quintics. The Lean 4 proof includes singular forms and a quantitative correction in balanced coordinates.
+  At degree twelve, two exact dual certificates show that averaging over a single plane falls short of what this argument needs.
+license: MIT

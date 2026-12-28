@@ -1,0 +1,51 @@
+{
+  "title": "Convex Ternary Decics Are Sums of Squares",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Kim, Kangsu",
+      "affiliation": "KΛRMA Research",
+      "orcid": "0009-0003-3133-8151"
+    }
+  ],
+  "description": "<p>Every convex homogeneous polynomial of degree ten in three real variables is a finite sum of squares of real homogeneous quintics. Mao and Wang write in <a href=\"https://arxiv.org/pdf/2612.18636#page=12\">Remark 6.2 of arXiv:2612.18636</a> that “determining the smallest pair (n,2d) for which C_{n,2d} ⊈ Σ_{n,2d} remains open.” Here C_{n,2d} and Σ_{n,2d} are the convex forms and the sums of squares in n variables of degree 2d. They call (3,8), (4,6) and (5,4) “the next unexplored low-dimensional cases”. Following the companion results on these three cases, we settle the next open case for ternary forms, (3,10). The Lean 4 proof includes singular forms and a quantitative correction in balanced coordinates.</p><p>At degree twelve, two exact dual certificates show that averaging over a single plane falls short of what this argument needs. The general SOS question for convex ternary forms of degree twelve remains open.</p><p>Research contact · KARMA082@proton.me</p><p>Code and data are licensed under MIT. The manuscript and documentation are licensed under CC BY 4.0.</p><p><strong>AI-Assistance Disclosure</strong></p><p>Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.</p>",
+  "license": "mit",
+  "keywords": [
+    "convex forms",
+    "sums of squares",
+    "ternary decics",
+    "Lean 4",
+    "Mathlib",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25703147",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25673474",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2612.18636",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://github.com/karma012382/convex-forms-sos-310-lean4-v1",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/karma012382/convex-forms-sos-310-lean4-v1/releases/tag/v1.0.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "publication_date": "2026-12-28"
+}
