@@ -88,3 +88,7 @@ manuscript and documentation.
 ## AI-Assistance Disclosure
 
 Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.
+
+## Contact
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
