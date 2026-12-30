@@ -52,8 +52,7 @@ lake env leanchecker -v ConvexDecic310
 
 The first build downloads dependencies. Lean and Mathlib are pinned to 4.35.0.
 `AxiomCheck.lean` inspects declarations of the 28 modules for dependencies
-outside `propext`, `Classical.choice` and `Quot.sound`. The formal proof
-uses embedded identities and does not execute the Python verifier.
+outside `propext`, `Classical.choice` and `Quot.sound`.
 
 | Entry point | Content |
 | --- | --- |
@@ -80,7 +79,7 @@ and [Mao and Wang](https://arxiv.org/abs/2612.18636).
 provide the companion cases. We adapt the balancing, binary factorization
 and arithmetic proof structure from the quaternary sextic project.
 The decic uses a signed scalar normal, an odd index, new coefficient matrices
-and a different averaging rule. Neither companion is a build dependency.
+and a different averaging rule.
 
 See [CITATION.cff](CITATION.cff), the [MIT License](LICENSE) for code,
 configuration and coefficients, and [CC BY 4.0](LICENSE-PAPER) for the
